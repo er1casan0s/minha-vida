@@ -71,3 +71,4 @@ header h1 { padding: 0 40px; font-size: clamp(1.5rem, 7vw, 2.2rem); }
   #barras { gap: 0; padding: 6px; font-size: .75rem; } nav button { padding: 4px 2px; } nav span { font-size: 1rem; } #idade { max-width: 56px; font-size: .75rem; }
 }
 @media (max-width: 360px) { nav { gap: 3px; } nav button { font-size: .6rem; } .barra { grid-template-columns: 84px 1fr 36px; font-size: .75rem; } }
+#som { position: absolute; top: 8px; left: 8px; background: #0004; padding: 6px 10px; }
