@@ -43,3 +43,31 @@ dialog button { text-align: left; padding: 12px 14px; border-left: 5px solid var
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 dialog h2 { text-align: center; }
 dialog h2 small { font-size: .9rem; opacity: .8; }
+
+/* ===== Temas ===== */
+:root { color-scheme: dark; }
+:root[data-tema="claro"] { color-scheme: light; --noite:#fbf7ff; --painel:#e9ddff; --texto:#24104f; }
+[data-tema="claro"] body { background: radial-gradient(circle at top, #d9c6ff, #fbf7ff 65%); }
+[data-tema="claro"] #log, [data-tema="claro"] #log div:not(:has(h3)) { background: #ffffffb3; }
+[data-tema="claro"] #log { border-color: #8b4dff44; }
+[data-tema="claro"] #log h3 { color: #7a2bd1; }
+[data-tema="claro"] header strong { color: #08714f; }
+[data-tema="claro"] .barra div { background: #24104f22; }
+header { position: relative; }
+#tema { position: absolute; top: 8px; right: 8px; background: #0004; padding: 6px 10px; }
+header h1 { padding: 0 40px; font-size: clamp(1.5rem, 7vw, 2.2rem); }
+
+/* ===== Responsivo ===== */
+#app { padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+#log { min-height: 0; overflow-wrap: anywhere; }
+#idade { width: 100%; max-width: 84px; justify-self: center; }
+@media (min-width: 700px) { #app { max-width: 640px; } body { font-size: 1.1rem; } nav button { font-size: .85rem; } }
+@media (min-width: 900px), (orientation: landscape) and (max-height: 500px) {
+  #app { max-width: 1100px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); grid-template-rows: auto auto 1fr; grid-template-areas: "log topo" "log barras" "log menu"; }
+  header { grid-area: topo; } #log { grid-area: log; } #barras { grid-area: barras; } nav { grid-area: menu; align-self: end; }
+}
+@media (max-height: 500px) {
+  header { padding: 6px; } header h1 { font-size: 1.3rem; } header p { font-size: .75rem; } header strong { font-size: 1rem; margin-top: 0; }
+  #barras { gap: 0; padding: 6px; font-size: .75rem; } nav button { padding: 4px 2px; } nav span { font-size: 1rem; } #idade { max-width: 56px; font-size: .75rem; }
+}
+@media (max-width: 360px) { nav { gap: 3px; } nav button { font-size: .6rem; } .barra { grid-template-columns: 84px 1fr 36px; font-size: .75rem; } }
